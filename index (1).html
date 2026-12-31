@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f8fb" />
+  <meta name="description" content="Dolve Daily — a personal space to check in, keep memories, and reflect on your days." />
+  <title>Dolve Daily</title>
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-spacer"><img class="brand-symbol" src="dolve-daily-mark.png" alt="Dolve Daily symbol" /></div>
+      <div class="brand-block"><div class="brand-name"><span class="brand-dolve">Dolve</span> <span class="brand-daily">Daily</span></div><div class="today-date" id="todayDate"></div></div>
+      <button class="icon-button" id="settingsButton" aria-label="Open settings" title="Settings">⚙</button>
+    </header>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button class="nav-button active" data-page="homePage">Home</button>
+      <button class="nav-button" data-page="statisticsPage">Statistics</button>
+    </nav>
+    <main>
+      <section id="homePage" class="page active-page">
+        <section class="checkin-card card">
+          <div class="checkin-copy"><p class="eyebrow">A moment for yourself</p><h1 id="checkinHeading">How was today?</h1><p class="muted" id="checkinSubheading">Take a second to capture how your day felt.</p></div>
+          <button class="primary-button" id="openCheckinButton">Check in today <span aria-hidden="true">＋</span></button>
+        </section>
+        <section class="card calendar-card">
+          <div class="calendar-heading">
+            <div class="calendar-topline"><div class="calendar-title"><p class="eyebrow">Your days, at a glance</p><h2>Monthly calendar</h2></div><select id="calendarTagFilter" class="compact-select" aria-label="Filter calendar by tag"><option value="">All tags</option></select></div>
+            <div class="month-controls"><button class="round-button" id="previousMonth" aria-label="Previous month">‹</button><div class="month-label" id="monthLabel"></div><button class="round-button" id="nextMonth" aria-label="Next month">›</button></div>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" aria-label="Monthly calendar"></div>
+        </section>
+        <section class="card weekly-card">
+          <div class="section-heading weekly-heading"><div class="weekly-title"><p class="eyebrow">One week at a time</p><h2>This week</h2></div><div class="week-navigation"><button class="round-button" id="previousWeek" aria-label="Previous week">‹</button><button class="round-button" id="nextWeek" aria-label="Next week">›</button></div><div class="week-date-range" id="weekDateRange"></div></div>
+          <div class="week-viewport"><div class="week-strip" id="weekStrip"></div></div>
+          <div class="weekly-footer"><div><strong id="weeklyAverage">—</strong><span>weekly average</span></div><small id="weeklyCount">0 of 7 checked in</small></div>
+        </section>
+        <section class="card pixels-card">
+          <div class="pixels-heading"><div class="pixels-title"><p class="eyebrow">Your year visualized</p><h2>Year in Pixels</h2></div><button type="button" class="secondary-button pixels-export" id="exportPixels">Export</button></div>
+          <div class="pixels-year-controls"><button class="round-button" id="previousPixelsYear" aria-label="Previous year">‹</button><span class="year-label" id="pixelsYear"></span><button class="round-button" id="nextPixelsYear" aria-label="Next year">›</button></div>
+          <div class="pixels-grid" id="pixelsGrid"></div>
+          <div class="pixels-legend" aria-label="Rating color scale"><span>1</span><div class="pixels-legend-colors" id="pixelsLegendColors"></div><span>10</span></div>
+        </section>
+      </section>
+      <section id="statisticsPage" class="page">
+        <div class="page-intro"><p class="eyebrow">Your patterns over time</p><h1>Statistics</h1><p class="muted">A look back at the days you've recorded.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card card"><span class="stat-label">Overall average</span><strong id="overallAverage">—</strong><span class="stat-foot">out of 10</span></article>
+          <article class="stat-card card"><span class="stat-label">Total check-ins</span><strong id="totalCheckins">0</strong><span class="stat-foot">days recorded</span></article>
+          <article class="stat-card card"><span class="stat-label">This month</span><strong id="monthAverage">—</strong><span class="stat-foot">monthly average</span></article>
+        </div>
+        <section class="card stats-section">
+          <div class="section-heading"><div><p class="eyebrow">Your ratings</p><h2>Rating distribution</h2></div><div class="chart-switch" role="group" aria-label="Chart type"><button type="button" id="distributionBarsButton" class="chart-icon-button active" aria-label="Bar chart" title="Bar chart">▥</button><button type="button" id="distributionPieButton" class="chart-icon-button" aria-label="Pie chart" title="Pie chart">◔</button></div></div>
+          <div id="distribution" class="distribution"></div>
+        </section>
+        <section class="card stats-section">
+          <div class="section-heading"><div><p class="eyebrow">What shows up most</p><h2>Frequently used tags</h2></div></div>
+          <div id="topTags" class="tag-stat-list"><p class="muted">Your tag patterns will appear here as you add check-ins.</p></div>
+          <div id="tagDetail" class="tag-detail" hidden></div>
+        </section>
+        <p class="small-note stats-disclaimer">Statistics are based only on the check-ins saved in this browser.</p>
+      </section>
+    </main>
+    <footer class="app-footer">Your days, your story.</footer>
+  </div>
+  <div class="modal-backdrop" id="checkinModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><p class="eyebrow" id="modalDate"></p><h2 id="modalTitle">How was your day?</h2></div><button class="icon-button close-button" data-close="checkinModal" aria-label="Close">×</button></div>
+      <div class="rating-panel"><div class="rating-value-row"><span class="muted">Your day rating</span><strong id="ratingValue">7</strong></div><input id="ratingSlider" class="rating-slider" type="range" min="1" max="10" value="7" aria-label="Rate your day from 1 to 10" /><div class="slider-labels"><span>Not a great day</span><span>Really good day</span></div></div>
+      <div class="form-section"><div class="form-heading"><label>What did you do today?</label><button class="text-button" id="showAllTags">All tags</button></div><div id="quickTags" class="quick-tags"></div><div id="allTagsPanel" class="all-tags-panel" hidden><input id="checkinTagSearch" class="text-input checkin-tag-search" type="search" placeholder="Search tags…" aria-label="Search existing tags" /><div id="allTagsResults" class="all-tags-results"></div></div></div>
+      <div class="form-section"><label for="locationInput">Location <span class="optional">Optional</span></label><input id="locationInput" class="text-input" type="text" placeholder="Add a place" /></div>
+      <div class="form-section"><label for="photoInput">Photos <span class="optional">Optional · multiple allowed</span></label><input id="photoInput" type="file" accept="image/*" multiple class="file-input" /><div id="photoPreview" class="photo-preview"></div></div>
+      <div class="form-section"><label for="notesInput">Notes <span class="optional">Optional</span></label><textarea id="notesInput" class="text-input notes-input" rows="3" placeholder="Anything you want to remember about today..."></textarea></div>
+      <div class="modal-actions"><button class="secondary-button" data-close="checkinModal">Cancel</button><button class="primary-button" id="saveCheckinButton">Save check-in</button></div>
+      <p class="save-status" id="saveStatus" aria-live="polite">Your check-in is saved on this device.</p>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="detailModal" hidden>
+    <section class="modal-card detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <div class="modal-header"><div><p class="eyebrow" id="detailDate"></p><h2 id="detailTitle">Your day</h2></div><button class="icon-button close-button" data-close="detailModal" aria-label="Close">×</button></div>
+      <div class="detail-rating"><span class="rating-swatch" id="detailSwatch"></span><strong id="detailRating"></strong><span>out of 10</span></div><div id="detailTags" class="quick-tags detail-tags"></div><p id="detailLocation" class="detail-line"></p><div id="detailPhotos" class="detail-photos"></div><p id="detailNotes" class="detail-notes"></p>
+      <div class="modal-actions"><button class="secondary-button" data-close="detailModal">Close</button><button class="primary-button" id="editEntryButton">Edit entry</button></div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-header"><div><p class="eyebrow">Make it yours</p><h2 id="settingsTitle">Settings</h2></div><button class="icon-button close-button" data-close="settingsModal" aria-label="Close">×</button></div>
+      <div class="settings-section"><h3>Appearance</h3><label for="themeSelect">Appearance mode</label><select id="themeSelect" class="text-input"><option value="light">Light</option><option value="dark">Dark</option></select></div>
+      <div class="settings-section"><h3>Background</h3><div id="backgroundChoices" class="background-choices"></div></div>
+      <div class="settings-section"><h3>Calendar</h3><label for="weekStartSelect">First day of the week</label><select id="weekStartSelect" class="text-input"><option value="0">Sunday</option><option value="1">Monday</option></select></div>
+      <div class="settings-section"><h3>Quick tags</h3><p class="muted">Choose which tags appear first in your check-in. Remove a tag with ×, or add one from the library below.</p><div id="quickTagSettings" class="quick-tag-settings"></div><input id="quickTagSearch" class="text-input tag-search" type="search" placeholder="Search tags to add…" /><div id="quickTagSearchResults" class="tag-search-results"></div><div class="tag-library-controls"><button type="button" class="text-button" id="moreTagsButton">More</button></div><div class="custom-tag-create"><label for="customTagInput">Create your own tag</label><div class="custom-tag-entry"><input id="customTagInput" class="text-input" type="text" maxlength="30" placeholder="Type a new tag name" /><button type="button" class="secondary-button" id="addCustomTagButton">Add Custom Tag</button></div></div><button class="secondary-button full-button" id="resetQuickTags">Restore default quick tags</button></div>
+      <div class="settings-section"><button class="secondary-button full-button" id="resetAppearance">Reset appearance and settings</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop share-backdrop" id="sharePixelsModal" hidden>
+    <section class="modal-card share-pixels-card" role="dialog" aria-modal="true" aria-labelledby="sharePixelsTitle">
+      <div class="share-handle"></div>
+      <div class="modal-header"><h2 id="sharePixelsTitle">Share Year in Pixels</h2><button class="icon-button close-button" data-close="sharePixelsModal" aria-label="Close">×</button></div>
+      <div class="share-preview-wrap"><canvas id="sharePixelsPreview" width="800" height="1000" aria-label="Year in Pixels share preview"></canvas></div>
+      <div class="share-option-row"><strong>Layout</strong><div class="share-pills"><button type="button" class="share-pill active" data-layout="classic" aria-pressed="true">Classic</button><button type="button" class="share-pill" data-layout="calendar" aria-pressed="false">Calendar</button></div></div>
+      <div class="share-palette" role="group" aria-label="Color palette">
+        <button class="palette-dot selected" data-palette="blue" aria-label="Blue palette" aria-pressed="true"></button><button class="palette-dot" data-palette="ocean" aria-label="Ocean palette" aria-pressed="false"></button><button class="palette-dot" data-palette="mint" aria-label="Mint palette" aria-pressed="false"></button><button class="palette-dot" data-palette="green" aria-label="Green palette" aria-pressed="false"></button><button class="palette-dot" data-palette="sunshine" aria-label="Sunshine palette" aria-pressed="false"></button><button class="palette-dot" data-palette="amber" aria-label="Amber palette" aria-pressed="false"></button>
+      </div>
+      <div class="share-option-row include-row"><strong>Include</strong><div class="share-pills"><button type="button" class="share-pill" data-include="stats" aria-pressed="false">Stats</button><button type="button" class="share-pill active" data-include="mood" aria-pressed="true">Mood key</button></div></div>
+      <button type="button" class="primary-button share-submit" id="sharePixelsButton"><span aria-hidden="true">⇧</span> Share</button>
+    </section>
+  </div>
+
+</body>
+</html>
