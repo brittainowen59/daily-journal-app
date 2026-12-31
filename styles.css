@@ -41,3 +41,37 @@ body[data-background="yellow"] .calendar-day:not(.has-rating){background:#eee6c9
 .custom-tag-entry .text-input{min-width:0;flex:1}
 .custom-tag-entry .secondary-button{white-space:nowrap}
 @media(max-width:620px){.calendar-heading{gap:10px}.calendar-topline{gap:8px}.calendar-title h2{font-size:16px}.calendar-heading .compact-select{min-width:85px;padding:7px 8px}.calendar-heading .month-label{min-width:135px}.weekly-heading h2{font-size:12px}.custom-tag-entry{align-items:stretch;flex-direction:column}.custom-tag-entry .secondary-button{width:100%}}
+
+/* Latest visual refinements: preserve the approved Year in Pixels styles. */
+.calendar-day:not(.has-rating){background:var(--surface-soft)!important;color:var(--text)!important}
+.calendar-title h2{font-size:20px}
+.calendar-heading .compact-select{width:76px;min-width:76px;max-width:76px;padding-left:6px;padding-right:6px}
+.weekly-heading{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:3px 12px}
+.weekly-heading>div:first-child{grid-column:1/-1;text-align:center}
+.weekly-heading .eyebrow{font-size:13px;margin-bottom:2px}
+.weekly-heading h2{font-size:17px;font-weight:700;color:var(--text);margin:0}
+.week-navigation{display:flex;flex-direction:row;gap:8px;grid-column:2;grid-row:2;justify-self:end}
+.weekly-heading>div:first-child{grid-row:1/-1}
+.pie-layout{justify-content:center;gap:22px}
+.tag-search-results .inline-more{border:0;background:transparent;color:var(--accent);font-weight:700;padding:7px 3px;margin-left:2px}
+@media(max-width:620px){
+ .calendar-title h2{font-size:19px}
+ .calendar-heading .compact-select{width:76px;min-width:76px;max-width:76px;font-size:11px!important}
+ .weekly-heading{grid-template-columns:1fr auto;gap:4px}
+ .weekly-heading .eyebrow{font-size:13px}
+ .weekly-heading h2{font-size:16px}
+ .week-navigation{gap:6px}
+ .pie-layout{justify-content:center;gap:12px}
+}
+/* Background-color choices tint the main cards, not the individual empty date cells. */
+body[data-background="white"] .calendar-card,body[data-background="white"] .weekly-card{background:var(--surface)}
+body[data-background="blue"] .calendar-card,body[data-background="blue"] .weekly-card{background:color-mix(in srgb,var(--surface) 78%,#c9def3)}
+body[data-background="green"] .calendar-card,body[data-background="green"] .weekly-card{background:color-mix(in srgb,var(--surface) 78%,#cce4d1)}
+body[data-background="pink"] .calendar-card,body[data-background="pink"] .weekly-card{background:color-mix(in srgb,var(--surface) 78%,#f0d0dc)}
+body[data-background="purple"] .calendar-card,body[data-background="purple"] .weekly-card{background:color-mix(in srgb,var(--surface) 78%,#ddd1ef)}
+body[data-background="yellow"] .calendar-card,body[data-background="yellow"] .weekly-card{background:color-mix(in srgb,var(--surface) 78%,#eee1b8)}
+body[data-background="blue"] .checkin-card{background:linear-gradient(110deg,var(--surface),#dceafa)}
+body[data-background="green"] .checkin-card{background:linear-gradient(110deg,var(--surface),#dceee0)}
+body[data-background="pink"] .checkin-card{background:linear-gradient(110deg,var(--surface),#f7dfe7)}
+body[data-background="purple"] .checkin-card{background:linear-gradient(110deg,var(--surface),#e8def7)}
+body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,var(--surface),#f7edc9)}
