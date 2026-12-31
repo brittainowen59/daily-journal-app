@@ -143,3 +143,44 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
 .distribution{position:relative}
 .distribution-labels{grid-template-columns:42px minmax(0,1fr) 28px;padding:0 0 2px;column-gap:10px}
 .distribution-labels span:last-child{grid-column:3;justify-self:end;width:max-content;max-width:none;text-align:right;white-space:nowrap;transform:none;font-size:10px;letter-spacing:.2px}
+
+/* Mobile brand header correction: keep the symbol small at left and center the title. */
+@media (max-width: 620px) {
+  .topbar {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 66px;
+  }
+  .brand-spacer {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    height: 32px;
+  }
+  .brand-symbol {
+    width: 32px;
+    height: 32px;
+    max-width: 32px;
+    max-height: 32px;
+  }
+  .brand-block {
+    width: 100%;
+    text-align: center;
+    padding: 0 42px;
+    box-sizing: border-box;
+  }
+  .brand-name {
+    text-align: center;
+    white-space: nowrap;
+  }
+  #settingsButton {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
