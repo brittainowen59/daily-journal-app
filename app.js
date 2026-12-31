@@ -54,9 +54,37 @@ const sharePalettes={
 let shareLayout='classic',sharePalette='blue',shareStats=false,shareMood=true;
 function shareYearData(){const y=pixelsYearValue,days=[];let logged=0;for(let d=1;d<=31;d++){const row=[];for(let m=0;m<12;m++){const dt=new Date(y,m,d);if(dt.getMonth()!==m){row.push(null);continue;}const e=entries[dateKey(dt)];if(e)logged++;row.push(e?Number(e.rating):null);}days.push(row);}return {y,days,logged};}
 function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
-function renderSharePreview(){const c=$('sharePixelsPreview');if(!c)return;const ctx=c.getContext('2d'),p=sharePalettes[sharePalette],{y,days,logged}=shareYearData(),W=800,H=1000;ctx.clearRect(0,0,W,H);ctx.fillStyle=p.bg;roundedRect(ctx,0,0,W,H,54);ctx.fillStyle=p.text;ctx.textAlign='left';if(shareLayout==='classic'){ctx.font='700 34px Arial';ctx.fillText('My Year in Pixels',55,78);ctx.textAlign='right';ctx.font='800 54px Arial';ctx.fillText(y,745,82);const left=110,top=166,cw=43,ch=18,gx=9,gy=5;ctx.textAlign='center';ctx.font='700 24px Arial';'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*(cw+gx)+cw/2,142));for(let d=1;d<=31;d++){ctx.textAlign='right';ctx.font='20px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-22,top+(d-1)*(ch+gy)+15);for(let m=0;m<12;m++){if(days[d-1][m]===null)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;roundedRect(ctx,left+m*(cw+gx),top+(d-1)*(ch+gy),cw,ch,8);}}}
- else{ctx.font='700 27px Arial';ctx.fillText('Year in Pixels',55,72);ctx.font='800 64px Arial';ctx.fillText(y,55,138);if(shareStats){ctx.font='700 25px Arial';ctx.fillText(`${logged} days logged`,55,190);}const panelY=shareStats?220:178;ctx.fillStyle=p.panel;roundedRect(ctx,38,panelY,724,690,28);const left=190,top=panelY+62,dx=38,dy=19;ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 19px Arial';'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*dx,top-18));for(let d=1;d<=31;d++){if(d===1||d%5===0){ctx.textAlign='right';ctx.font='18px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-30,top+(d-1)*dy+7);}for(let m=0;m<12;m++){if(days[d-1][m]===null)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;ctx.beginPath();ctx.arc(left+m*dx,top+(d-1)*dy,9,0,Math.PI*2);ctx.fill();}}}
- if(shareMood){const y0=shareLayout==='classic'?920:930;ctx.textAlign='center';ctx.font='700 20px Arial';ctx.fillStyle=p.text;ctx.fillText('1',210,y0+10);for(let r=0;r<10;r++){ctx.fillStyle=p.colors[r];roundedRect(ctx,235+r*34,y0-12,27,24,10);}ctx.fillStyle=p.text;ctx.fillText('10',590,y0+10);}if(shareLayout==='classic'&&shareStats){ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 23px Arial';ctx.fillText(`${logged} days logged out of 365`,400,870);}ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 27px Arial';ctx.fillText('Dolve Daily',400,975);}
+function renderSharePreview(){
+ const c=$('sharePixelsPreview');if(!c)return;
+ const ctx=c.getContext('2d'),base=sharePalettes[sharePalette],{y,days,logged}=shareYearData(),W=800,H=1000;
+ const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+ const p=sharePalette==='blue'?{bg:css('--bg'),panel:css('--surface'),text:css('--text'),muted:css('--muted'),empty:css('--surface-soft'),grid:css('--line'),colors:Array.from({length:10},(_,i)=>css(`--rating-${i+1}`))}: {...base,grid:base.panel};
+ ctx.clearRect(0,0,W,H);ctx.fillStyle=p.bg;roundedRect(ctx,0,0,W,H,54);
+ ctx.fillStyle=p.text;ctx.textAlign='left';
+ if(shareLayout==='classic'){
+  ctx.font='700 34px Arial';ctx.fillText('My Year in Pixels',55,78);ctx.textAlign='right';ctx.font='800 54px Arial';ctx.fillText(y,745,82);
+  const left=110,top=166,cw=43,ch=18,gx=9,gy=5;
+  ctx.textAlign='center';ctx.font='700 24px Arial';ctx.fillStyle=p.text;'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*(cw+gx)+cw/2,142));
+  for(let d=1;d<=31;d++){
+   ctx.textAlign='right';ctx.font='20px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-22,top+(d-1)*(ch+gy)+15);
+   for(let m=0;m<12;m++){
+    if(days[d-1][m]===null)continue;
+    const x=left+m*(cw+gx),yy=top+(d-1)*(ch+gy),rating=days[d-1][m];
+    ctx.fillStyle=rating?p.colors[rating-1]:p.empty;ctx.beginPath();ctx.roundRect(x,yy,cw,ch,5);ctx.fill();
+    ctx.strokeStyle=p.grid;ctx.lineWidth=1.5;ctx.stroke();
+   }
+  }
+ }else{
+  ctx.font='700 27px Arial';ctx.fillText('Year in Pixels',55,72);ctx.font='800 64px Arial';ctx.fillText(y,55,138);
+  if(shareStats){ctx.font='700 25px Arial';ctx.fillText(`${logged} days logged`,55,190);}
+  const panelY=shareStats?220:178;ctx.fillStyle=p.panel;roundedRect(ctx,38,panelY,724,690,28);
+  const left=190,top=panelY+62,dx=38,dy=19;ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 19px Arial';'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*dx,top-18));
+  for(let d=1;d<=31;d++){if(d===1||d%5===0){ctx.textAlign='right';ctx.font='18px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-30,top+(d-1)*dy+7);}for(let m=0;m<12;m++){if(days[d-1][m]===null)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;ctx.beginPath();ctx.arc(left+m*dx,top+(d-1)*dy,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle=p.grid;ctx.lineWidth=1;ctx.stroke();}}
+ }
+ if(shareMood){const y0=shareLayout==='classic'?920:930;ctx.textAlign='center';ctx.font='700 20px Arial';ctx.fillStyle=p.text;ctx.fillText('1',210,y0+10);for(let r=0;r<10;r++){ctx.fillStyle=p.colors[r];roundedRect(ctx,235+r*34,y0-12,27,24,10);}ctx.fillStyle=p.text;ctx.fillText('10',590,y0+10);}
+ if(shareLayout==='classic'&&shareStats){ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 23px Arial';ctx.fillText(`${logged} days logged out of 365`,400,870);}
+ ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 27px Arial';ctx.fillText('Dolve Daily',400,975);
+}
 function initShareComposer(){document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{shareLayout=b.dataset.layout;document.querySelectorAll('[data-layout]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});renderSharePreview();}));document.querySelectorAll('[data-palette]').forEach(b=>b.addEventListener('click',()=>{sharePalette=b.dataset.palette;document.querySelectorAll('[data-palette]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});renderSharePreview();}));document.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.include==='stats')shareStats=!shareStats;else shareMood=!shareMood;b.classList.toggle('active',b.dataset.include==='stats'?shareStats:shareMood);b.setAttribute('aria-pressed',String(b.dataset.include==='stats'?shareStats:shareMood));renderSharePreview();}));$('sharePixelsButton').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=1600;c.height=2000;c.getContext('2d').drawImage($('sharePixelsPreview'),0,0,1600,2000);const a=document.createElement('a');a.download=`year-in-pixels-${pixelsYearValue}.png`;a.href=c.toDataURL('image/png');a.click();});}
 
 function renderAll(){fillCalendarFilter();renderCalendar();renderWeek();renderPixels();renderStatistics();const today=entries[dateKey(new Date())];$('checkinHeading').textContent=today?'Today is checked in':'How was today?';$('checkinSubheading').textContent=today?'You can edit today’s entry whenever you like.':'Take a second to capture how your day felt.';$('openCheckinButton').innerHTML=today?'Edit today’s check-in <span aria-hidden="true">✎</span>':'Check in today <span aria-hidden="true">＋</span>';}
