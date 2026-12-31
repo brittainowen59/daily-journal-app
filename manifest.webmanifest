@@ -2,12 +2,19 @@
   "name": "Dolve Daily",
   "short_name": "Dolve Daily",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#f5f7fb",
-  "theme_color": "#7897e8",
+  "theme_color": "#4d91ed",
   "icons": [
-    {"src": "dolve-daily-icon-192.png", "sizes": "192x192", "type": "image/png"},
-    {"src": "dolve-daily-icon-512.png", "sizes": "512x512", "type": "image/png"}
+    {
+      "src": "dolve-daily-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "dolve-daily-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
