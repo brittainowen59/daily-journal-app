@@ -143,3 +143,15 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
 .distribution{position:relative}
 .distribution-labels{grid-template-columns:42px minmax(0,1fr) 28px;padding:0 0 2px;column-gap:10px}
 .distribution-labels span:last-child{grid-column:3;justify-self:end;width:max-content;max-width:none;text-align:right;white-space:nowrap;transform:none;font-size:10px;letter-spacing:.2px}
+
+
+/* Dolve Daily brand header — added without changing the approved journal layout. */
+.topbar{grid-template-columns:1fr auto 1fr;position:relative}
+.brand-mark-wrap{justify-self:start;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+.brand-mark{display:block;width:38px;height:38px;object-fit:contain}
+.brand-name{font-size:25px;letter-spacing:-.65px}
+.brand-dolve{color:#24345d}
+.brand-daily{color:#7897e8}
+body[data-theme="dark"] .brand-dolve{color:#edf1fa}
+body[data-theme="dark"] .brand-daily{color:#a9bcff}
+@media(max-width:420px){.brand-mark-wrap{width:36px;height:36px}.brand-mark{width:34px;height:34px}.brand-name{font-size:23px}}
