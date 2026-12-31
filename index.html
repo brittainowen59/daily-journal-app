@@ -34,14 +34,15 @@
           <div class="calendar-grid" id="calendarGrid" aria-label="Monthly calendar"></div>
         </section>
         <section class="card weekly-card">
-          <div class="section-heading weekly-heading"><div><p class="eyebrow">This week</p><h2 id="weekDateRange"></h2></div><div class="week-navigation"><button class="round-button" id="previousWeek" aria-label="Previous week">‹</button><button class="round-button" id="nextWeek" aria-label="Next week">›</button></div></div>
+          <div class="section-heading weekly-heading"><div class="weekly-title"><h2>This week</h2></div><div class="week-navigation"><button class="round-button" id="previousWeek" aria-label="Previous week">‹</button><button class="round-button" id="nextWeek" aria-label="Next week">›</button></div><div class="week-date-range" id="weekDateRange"></div></div>
           <div class="week-viewport"><div class="week-strip" id="weekStrip"></div></div>
           <div class="weekly-footer"><div><strong id="weeklyAverage">—</strong><span>weekly average</span></div><small id="weeklyCount">0 of 7 checked in</small></div>
         </section>
         <section class="card pixels-card">
-          <div class="section-heading"><div><p class="eyebrow">A year in review</p><h2>Year in Pixels</h2></div><span class="year-label" id="pixelsYear"></span></div>
+          <div class="pixels-heading"><h2>Year in Pixels</h2><button type="button" class="secondary-button pixels-export" id="exportPixels">Export</button></div>
+          <div class="pixels-year-controls"><button class="round-button" id="previousPixelsYear" aria-label="Previous year">‹</button><span class="year-label" id="pixelsYear"></span><button class="round-button" id="nextPixelsYear" aria-label="Next year">›</button></div>
           <div class="pixels-grid" id="pixelsGrid"></div>
-          <p class="small-note">Each square represents one day. Select a day to view its check-in.</p>
+          <div class="pixels-legend" aria-label="Rating color scale"><span>1</span><div class="pixels-legend-colors" id="pixelsLegendColors"></div><span>10</span></div>
         </section>
       </section>
       <section id="statisticsPage" class="page">
