@@ -137,3 +137,9 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
   .weekly-title .eyebrow,.pixels-title .eyebrow,.calendar-title .eyebrow{font-size:9px}
   .weekly-title h2,.pixels-title h2{font-size:19px}
 }
+
+
+/* Final requested fixes: keep the weekly strip focused on the current day and align the Occurrences heading with its values. */
+.distribution{position:relative}
+.distribution-labels{grid-template-columns:42px minmax(0,1fr) 28px;padding:0 0 2px;column-gap:10px}
+.distribution-labels span:last-child{grid-column:3;justify-self:stretch;text-align:right;white-space:nowrap;transform:none;font-size:10px;letter-spacing:.2px}
