@@ -9,3 +9,35 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.app-shell{width
 @media(max-width:620px){.app-shell{padding:12px 12px 24px}.topbar{height:66px}.brand-name{font-size:22px}.main-nav{margin:12px 0 19px}.card{padding:15px;border-radius:20px;margin-bottom:13px}.checkin-card{padding:17px 15px;gap:10px}.checkin-copy h1{font-size:21px}.checkin-copy .muted{font-size:12px}.checkin-card .primary-button{font-size:12px;padding:11px 15px}.calendar-heading{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px;margin-bottom:13px}.calendar-title h2{font-size:16px}.calendar-title .eyebrow{font-size:9px}.month-controls{gap:3px}.month-label{min-width:92px;font-size:12px}.round-button{width:30px;height:30px;flex-basis:30px}.compact-select{width:83px;padding:7px 4px;font-size:11px}.calendar-grid{gap:4px}.calendar-day{min-height:0;border-radius:9px;font-size:11px;aspect-ratio:1/1}.calendar-weekday{font-size:9px}.week-day{flex:0 0 40%;min-width:40%;min-height:104px}.week-strip{padding-left:4px;padding-right:4px;scroll-padding-left:4px}.pixels-grid{grid-template-columns:15px repeat(12,minmax(0,1fr));gap:2px}.pixel-month{font-size:8px}.pixel-cell{border-radius:2px}.pixel-day-label{font-size:7px}.stats-grid{gap:7px}.stat-card{padding:12px 8px;border-radius:18px}.stat-label,.stat-foot{font-size:9px}.stat-card strong{font-size:22px}.modal-backdrop{padding:8px;align-items:center}.modal-card{width:100%;max-width:100%;padding:17px;border-radius:22px;max-height:calc(100dvh - 16px);overflow-x:hidden}.settings-card{width:100%}.settings-section{padding:13px 0}.pie-layout{gap:14px;flex-wrap:nowrap;align-items:center}.pie-chart{width:min(46vw,164px);height:min(46vw,164px);flex:0 0 min(46vw,164px)}.pie-legend{min-width:0}.custom-tag-create{align-items:stretch}.custom-tag-create .secondary-button{white-space:normal;padding:9px 10px}.tag-detail-head{align-items:flex-start;flex-direction:column}}
 /* Keep mobile controls at a readable size to prevent iOS Safari input zoom. */
 @media(max-width:620px){input,select,textarea,.text-input,.file-input{font-size:16px!important}.calendar-heading .compact-select{font-size:12px!important}}
+
+/* Targeted refinements requested for the calendar, weekly view, statistics, and tag settings. */
+.calendar-heading{display:flex;flex-direction:column;align-items:stretch;gap:12px;margin-bottom:14px}
+.calendar-topline{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.calendar-title .eyebrow{margin-bottom:4px}
+.calendar-title h2{font-size:17px}
+.calendar-heading .compact-select{width:auto;min-width:92px;align-self:flex-start}
+.calendar-heading .month-controls{display:flex;justify-content:center;width:100%;gap:10px}
+.calendar-heading .month-label{min-width:150px;font-size:15px}
+.calendar-day{background:color-mix(in srgb,var(--bg) 58%,var(--accent-soft))}
+body[data-background="blue"] .calendar-day:not(.has-rating){background:#d8e6f5;color:#34465e}
+body[data-background="green"] .calendar-day:not(.has-rating){background:#d9e9dc;color:#354b3a}
+body[data-background="pink"] .calendar-day:not(.has-rating){background:#f0dce3;color:#624653}
+body[data-background="purple"] .calendar-day:not(.has-rating){background:#e5def0;color:#514565}
+body[data-background="yellow"] .calendar-day:not(.has-rating){background:#eee6c9;color:#5c5132}
+.weekly-heading{align-items:center}
+.weekly-heading h2{font-size:14px;font-weight:600;color:var(--muted);margin-top:3px}
+.week-day .week-score{min-height:14px;display:block}
+.week-day.has-rating .week-score{color:#263047}
+.distribution-labels{display:grid;grid-template-columns:1fr auto;align-items:center;padding:0 2px 2px 32px;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.2px}
+.distribution-row{grid-template-columns:42px minmax(0,1fr) 28px}
+.distribution-row>span:first-child{font-weight:700;color:var(--text)}
+.distribution-row>span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.quick-tag-settings{margin-bottom:13px}
+.tag-library-controls{display:flex;justify-content:flex-start;margin-top:8px}
+.tag-library-controls .text-button{padding:5px 0}
+.custom-tag-create{display:block;border-top:1px solid var(--line);padding-top:13px}
+.custom-tag-create>label{display:block;font-size:12px;font-weight:700;margin-bottom:8px}
+.custom-tag-entry{display:flex;gap:8px;align-items:center}
+.custom-tag-entry .text-input{min-width:0;flex:1}
+.custom-tag-entry .secondary-button{white-space:nowrap}
+@media(max-width:620px){.calendar-heading{gap:10px}.calendar-topline{gap:8px}.calendar-title h2{font-size:16px}.calendar-heading .compact-select{min-width:85px;padding:7px 8px}.calendar-heading .month-label{min-width:135px}.weekly-heading h2{font-size:12px}.custom-tag-entry{align-items:stretch;flex-direction:column}.custom-tag-entry .secondary-button{width:100%}}
