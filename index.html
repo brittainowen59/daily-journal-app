@@ -28,10 +28,9 @@
         </section>
         <section class="card calendar-card">
           <div class="section-heading calendar-heading">
-            <div><p class="eyebrow">Your days, at a glance</p><h2>Monthly calendar</h2></div>
-            <div class="calendar-tools"><div class="month-controls"><button class="round-button" id="previousMonth" aria-label="Previous month">‹</button><div class="month-label" id="monthLabel"></div><button class="round-button" id="nextMonth" aria-label="Next month">›</button></div>
-              <select id="calendarTagFilter" class="compact-select" aria-label="Filter calendar by tag"><option value="">All tags</option></select>
-            </div>
+            <div class="calendar-title"><p class="eyebrow">Your days, at a glance</p><h2>Monthly calendar</h2></div>
+            <div class="month-controls"><button class="round-button" id="previousMonth" aria-label="Previous month">‹</button><div class="month-label" id="monthLabel"></div><button class="round-button" id="nextMonth" aria-label="Next month">›</button></div>
+            <select id="calendarTagFilter" class="compact-select" aria-label="Filter calendar by tag"><option value="">All tags</option></select>
           </div>
           <div class="calendar-grid" id="calendarGrid" aria-label="Monthly calendar"></div>
         </section>
@@ -54,7 +53,7 @@
           <article class="stat-card card"><span class="stat-label">This month</span><strong id="monthAverage">—</strong><span class="stat-foot">monthly average</span></article>
         </div>
         <section class="card stats-section">
-          <div class="section-heading"><div><p class="eyebrow">Your ratings</p><h2>Rating distribution</h2></div><div class="chart-switch" role="group" aria-label="Chart type"><button type="button" id="distributionPieButton" class="chart-icon-button" aria-label="Pie chart" title="Pie chart">◔</button><button type="button" id="distributionBarsButton" class="chart-icon-button active" aria-label="Bar chart" title="Bar chart">▥</button></div></div>
+          <div class="section-heading"><div><p class="eyebrow">Your ratings</p><h2>Rating distribution</h2></div><div class="chart-switch" role="group" aria-label="Chart type"><button type="button" id="distributionBarsButton" class="chart-icon-button active" aria-label="Bar chart" title="Bar chart">▥</button><button type="button" id="distributionPieButton" class="chart-icon-button" aria-label="Pie chart" title="Pie chart">◔</button></div></div>
           <div id="distribution" class="distribution"></div>
         </section>
         <section class="card stats-section">
@@ -92,7 +91,7 @@
       <div class="settings-section"><h3>Appearance</h3><label for="themeSelect">Appearance mode</label><select id="themeSelect" class="text-input"><option value="light">Light</option><option value="dark">Dark</option></select></div>
       <div class="settings-section"><h3>Background</h3><div id="backgroundChoices" class="background-choices"></div></div>
       <div class="settings-section"><h3>Calendar</h3><label for="weekStartSelect">First day of the week</label><select id="weekStartSelect" class="text-input"><option value="0">Sunday</option><option value="1">Monday</option></select></div>
-      <div class="settings-section"><h3>Quick tags</h3><p class="muted">Choose which tags appear first in your check-in.</p><div id="quickTagSettings" class="quick-tag-settings"></div><input id="quickTagSearch" class="text-input tag-search" type="search" placeholder="Search tags to add…" /><div id="quickTagSearchResults" class="tag-search-results"></div><div class="custom-tag-create"><input id="customTagInput" class="text-input" type="text" maxlength="30" placeholder="Create a custom tag…" /><button type="button" class="secondary-button" id="addCustomTagButton">Add</button></div><button class="secondary-button full-button" id="resetQuickTags">Restore default quick tags</button></div>
+      <div class="settings-section"><h3>Quick tags</h3><p class="muted">Choose which tags appear first in your check-in. Remove a tag with ×, or add one from the library below.</p><div id="quickTagSettings" class="quick-tag-settings"></div><input id="quickTagSearch" class="text-input tag-search" type="search" placeholder="Search tags to add…" /><div id="quickTagSearchResults" class="tag-search-results"></div><div class="custom-tag-create"><input id="customTagInput" class="text-input" type="text" maxlength="30" placeholder="Create a custom tag…" /><button type="button" class="secondary-button" id="addCustomTagButton">＋ Custom tag</button></div><button class="secondary-button full-button" id="resetQuickTags">Restore default quick tags</button></div>
       <div class="settings-section"><button class="secondary-button full-button" id="resetAppearance">Reset appearance and settings</button></div>
     </section>
   </div>
