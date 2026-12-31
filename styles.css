@@ -126,3 +126,14 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
 @media(max-width:620px){
  .weekly-title h2,.pixels-title h2{font-size:20px}
 }
+
+/* Final typography and alignment match: keep the weekly/year headings identical to Monthly Calendar. */
+.weekly-title .eyebrow,.pixels-title .eyebrow{font-size:10px;margin:0 0 4px;letter-spacing:1.05px}
+.weekly-title h2,.pixels-title h2{font-size:20px;line-height:normal;margin:0}
+.weekly-heading .week-date-range{margin-top:7px}
+.pixels-export,.pixels-year-controls .round-button{transform:translateY(-2px)}
+.distribution-labels span:last-child{transform:translateX(-10px)}
+@media(max-width:620px){
+  .weekly-title .eyebrow,.pixels-title .eyebrow,.calendar-title .eyebrow{font-size:9px}
+  .weekly-title h2,.pixels-title h2{font-size:19px}
+}
