@@ -87,7 +87,10 @@ async function signInOrSignUp(mode){
   if(!email||!password){setAccountMessage('Enter your email and password.');return;}
   setAccountMessage(mode==='signup'?'Creating account…':'Signing in…');
   try{
-    const result=mode==='signup'?await supabaseClient.auth.signUp({email,password}):await supabaseClient.auth.signInWithPassword({email,password});
+    const confirmationRedirect = `${window.location.origin}${window.location.pathname}`;
+    const result=mode==='signup'
+      ?await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:confirmationRedirect}})
+      :await supabaseClient.auth.signInWithPassword({email,password});
     if(result.error)throw result.error;
     authSession=result.data.session||null;updateAccountUI();
     if(mode==='signup'&&!authSession)setAccountMessage('Check your email for a confirmation link, then return here to sign in.');
