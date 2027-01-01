@@ -79,8 +79,8 @@ function renderSharePreview(){
   ctx.font='700 27px Arial';ctx.fillText('Year in Pixels',55,72);ctx.font='800 64px Arial';ctx.fillText(y,55,138);
   if(shareStats){ctx.font='700 25px Arial';ctx.fillText(`${logged} days logged`,55,190);}
   const panelY=shareStats?220:178;ctx.fillStyle=p.panel;roundedRect(ctx,38,panelY,724,690,28);
-  const left=190,top=panelY+62,dx=38,dy=19;ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 19px Arial';'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*dx,top-18));
-  for(let d=1;d<=31;d++){if(d===1||d%5===0){ctx.textAlign='right';ctx.font='18px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-30,top+(d-1)*dy+7);}for(let m=0;m<12;m++){if(days[d-1][m]===undefined)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;ctx.beginPath();ctx.roundRect(left+m*dx-8,top+(d-1)*dy-7,16,14,3);ctx.fill();ctx.strokeStyle='rgba(37,43,58,.24)';ctx.lineWidth=1;ctx.stroke();}}
+  const left=160,top=panelY+62,dx=48,dy=19;ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 19px Arial';'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*dx,top-18));
+  for(let d=1;d<=31;d++){if(d===1||d%5===0){ctx.textAlign='right';ctx.font='18px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-30,top+(d-1)*dy+7);}for(let m=0;m<12;m++){if(days[d-1][m]===undefined)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;ctx.beginPath();ctx.roundRect(left+m*dx-19,top+(d-1)*dy-8.5,38,17,4);ctx.fill();ctx.strokeStyle='rgba(37,43,58,.24)';ctx.lineWidth=1;ctx.stroke();}}
  }
  if(shareMood){const y0=shareLayout==='classic'?920:930;ctx.textAlign='center';ctx.font='700 20px Arial';ctx.fillStyle=p.text;ctx.fillText('1',210,y0+10);for(let r=0;r<10;r++){ctx.fillStyle=p.colors[r];roundedRect(ctx,235+r*34,y0-12,27,24,10);}ctx.fillStyle=p.text;ctx.fillText('10',590,y0+10);}
  if(shareLayout==='classic'&&shareStats){ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 23px Arial';ctx.fillText(`${logged} days logged out of ${new Date(y,1,29).getMonth()===1?366:365}`,400,870);}
