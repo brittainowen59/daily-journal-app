@@ -72,7 +72,7 @@ function renderSharePreview(){
     if(days[d-1][m]===null)continue;
     const x=left+m*(cw+gx),yy=top+(d-1)*(ch+gy),rating=days[d-1][m];
     ctx.fillStyle=rating?p.colors[rating-1]:p.empty;ctx.beginPath();ctx.roundRect(x,yy,cw,ch,5);ctx.fill();
-    ctx.strokeStyle=cellBorder;ctx.lineWidth=4.5;ctx.stroke();
+    ctx.strokeStyle=cellBorder;ctx.lineWidth=2.25;ctx.stroke();
    }
   }
  }else{
@@ -80,7 +80,7 @@ function renderSharePreview(){
   if(shareStats){ctx.font='700 25px Arial';ctx.fillText(`${logged} days logged`,55,190);}
   const panelY=shareStats?220:178;ctx.fillStyle=p.panel;roundedRect(ctx,38,panelY,724,690,28);
   const left=190,top=panelY+62,dx=38,dy=19;ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 19px Arial';'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*dx,top-18));
-  for(let d=1;d<=31;d++){if(d===1||d%5===0){ctx.textAlign='right';ctx.font='18px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-30,top+(d-1)*dy+7);}for(let m=0;m<12;m++){if(days[d-1][m]===null)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;ctx.beginPath();ctx.arc(left+m*dx,top+(d-1)*dy,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle=cellBorder;ctx.lineWidth=4.5;ctx.stroke();}}
+  for(let d=1;d<=31;d++){if(d===1||d%5===0){ctx.textAlign='right';ctx.font='18px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-30,top+(d-1)*dy+7);}for(let m=0;m<12;m++){if(days[d-1][m]===null)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;ctx.beginPath();ctx.arc(left+m*dx,top+(d-1)*dy,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle=cellBorder;ctx.lineWidth=2.25;ctx.stroke();}}
  }
  if(shareMood){const y0=shareLayout==='classic'?920:930;ctx.textAlign='center';ctx.font='700 20px Arial';ctx.fillStyle=p.text;ctx.fillText('1',210,y0+10);for(let r=0;r<10;r++){ctx.fillStyle=p.colors[r];roundedRect(ctx,235+r*34,y0-12,27,24,10);}ctx.fillStyle=p.text;ctx.fillText('10',590,y0+10);}
  if(shareLayout==='classic'&&shareStats){ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 23px Arial';ctx.fillText(`${logged} days logged out of 365`,400,870);}
