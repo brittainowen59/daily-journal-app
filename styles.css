@@ -218,3 +218,17 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
   .edit-modal-actions .delete-icon-button{width:38px;height:38px;flex-basis:38px}
   .edit-modal-actions .secondary-button,.edit-modal-actions .primary-button{padding:10px 11px;font-size:12px}
 }
+
+
+/* Next update: make all edit-entry footer controls easier to tap. */
+.edit-modal-actions{gap:10px}
+.edit-modal-actions .delete-icon-button{width:50px;height:50px;flex-basis:50px;padding:12px}
+.edit-modal-actions .delete-icon-button svg{width:22px;height:22px}
+.edit-modal-actions .secondary-button,
+.edit-modal-actions .primary-button{min-height:50px;padding:13px 17px;font-size:14px}
+@media(max-width:620px){
+  .edit-modal-actions{gap:8px}
+  .edit-modal-actions .delete-icon-button{width:46px;height:46px;flex-basis:46px}
+  .edit-modal-actions .secondary-button,
+  .edit-modal-actions .primary-button{min-height:46px;padding:12px 13px;font-size:13px}
+}

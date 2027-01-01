@@ -167,7 +167,7 @@ function renderSharePreview(){
  ctx.fillStyle=p.text;ctx.textAlign='left';
  if(shareLayout==='classic'){
   ctx.font='700 34px Arial';ctx.fillText('My Year in Pixels',55,78);ctx.textAlign='right';ctx.font='800 54px Arial';ctx.fillText(y,745,82);
-  const left=110,top=166,cw=43,ch=18,gx=9,gy=5;
+  const left=110,top=166,cw=43,ch=shareStats?15:18,gx=9,gy=shareStats?3:5;
   ctx.textAlign='center';ctx.font='700 24px Arial';ctx.fillStyle=p.text;'JFMAMJJASOND'.split('').forEach((m,i)=>ctx.fillText(m,left+i*(cw+gx)+cw/2,142));
   for(let d=1;d<=31;d++){
    ctx.textAlign='right';ctx.font='20px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-22,top+(d-1)*(ch+gy)+15);
@@ -186,7 +186,7 @@ function renderSharePreview(){
   for(let d=1;d<=31;d++){if(d===1||d%5===0){ctx.textAlign='right';ctx.font='18px Arial';ctx.fillStyle=p.muted;ctx.fillText(d,left-30,top+(d-1)*dy+7);}for(let m=0;m<12;m++){if(days[d-1][m]===undefined)continue;ctx.fillStyle=days[d-1][m]?p.colors[days[d-1][m]-1]:p.empty;ctx.beginPath();ctx.roundRect(left+m*dx-19,top+(d-1)*dy-8.5,38,17,4);ctx.fill();ctx.strokeStyle='rgba(37,43,58,.24)';ctx.lineWidth=1;ctx.stroke();}}
  }
  if(shareMood){const y0=shareLayout==='classic'?920:930;ctx.textAlign='center';ctx.font='700 20px Arial';ctx.fillStyle=p.text;ctx.fillText('1',210,y0+10);for(let r=0;r<10;r++){ctx.fillStyle=p.colors[r];roundedRect(ctx,235+r*34,y0-12,27,24,10);}ctx.fillStyle=p.text;ctx.fillText('10',590,y0+10);}
- if(shareLayout==='classic'&&shareStats){ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 23px Arial';ctx.fillText(`${logged} days logged out of ${new Date(y,1,29).getMonth()===1?366:365}`,400,870);}
+ if(shareLayout==='classic'&&shareStats){ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 23px Arial';ctx.fillText(`${logged} days logged out of ${new Date(y,1,29).getMonth()===1?366:365}`,400,790);}
  ctx.fillStyle=p.text;ctx.textAlign='center';ctx.font='700 27px Arial';ctx.fillText('Dolve Daily',400,975);
 }
 function initShareComposer(){document.querySelectorAll('[data-layout]').forEach(b=>b.addEventListener('click',()=>{shareLayout=b.dataset.layout;document.querySelectorAll('[data-layout]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b));});renderSharePreview();}));document.querySelectorAll('[data-palette]').forEach(b=>b.addEventListener('click',()=>{sharePalette=b.dataset.palette;document.querySelectorAll('[data-palette]').forEach(x=>{x.classList.toggle('selected',x===b);x.setAttribute('aria-pressed',String(x===b));});renderSharePreview();}));document.querySelectorAll('[data-include]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.include==='stats')shareStats=!shareStats;else shareMood=!shareMood;b.classList.toggle('active',b.dataset.include==='stats'?shareStats:shareMood);b.setAttribute('aria-pressed',String(b.dataset.include==='stats'?shareStats:shareMood));renderSharePreview();}));$('sharePixelsButton').addEventListener('click',()=>{const c=document.createElement('canvas');c.width=1600;c.height=2000;c.getContext('2d').drawImage($('sharePixelsPreview'),0,0,1600,2000);const a=document.createElement('a');a.download=`year-in-pixels-${pixelsYearValue}.png`;a.href=c.toDataURL('image/png');a.click();});}
