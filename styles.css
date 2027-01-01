@@ -178,3 +178,12 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
 .modal-actions .delete-icon-button:hover{background:#ffeaed;border-color:#e7aab3}
 .modal-actions .delete-icon-button[hidden]{display:none}
 @media(max-width:620px){.brand-block{max-width:calc(100% - 165px)}.brand-name{font-size:22px}}
+
+
+/* Header and edit-footer alignment refinements */
+.topbar-actions{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;justify-self:auto}
+.account-icon-button,.settings-icon-button{display:flex;align-items:center;justify-content:center;flex:0 0 42px;padding:0}
+.account-icon-button svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand-spacer{transform:translateY(-4px)}
+.edit-modal-actions .delete-icon-button{margin-right:0}
+@media(max-width:620px){.topbar-actions{gap:6px}.account-icon-button,.settings-icon-button{flex-basis:38px;width:38px;height:38px}.brand-block{max-width:calc(100% - 150px)}}
