@@ -20,7 +20,9 @@ function setAccountMessage(message){const el=$('accountMessage');if(el)el.textCo
 function updateAccountUI(){
   const signedIn=!!authSession;
   $('accountSignedOut').hidden=signedIn; $('accountSignedIn').hidden=!signedIn;
-  $('accountButton').textContent=signedIn?'Account ✓':'Account';
+  // Keep the person icon in the button; never replace it with text when auth state changes.
+  $('accountButton').setAttribute('aria-label', signedIn ? 'Account (signed in)' : 'Account');
+  $('accountButton').setAttribute('title', signedIn ? 'Account (signed in)' : 'Account');
   $('accountStatus').textContent=!supabaseClient?'Add your Supabase project URL and publishable key to supabase-config.js to enable accounts.':signedIn?'Your account is connected. Sync to bring your text entries onto this device.':'Sign in or create an account to sync journal entries across devices.';
   $('accountEmailLabel').textContent=authSession?.user?.email||'';
 }

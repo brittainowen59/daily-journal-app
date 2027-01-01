@@ -196,3 +196,25 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
 .edit-modal-actions #saveCheckinButton{order:2}
 /* Lift the brand mark slightly without moving the centered title/date. */
 .brand-spacer{transform:translateY(-7px)}
+
+
+/* Reliable final alignment: preserve the account SVG and prevent the centered title from colliding with header actions. */
+.topbar{position:relative;display:block}
+.brand-spacer{position:absolute;left:0;top:50%;transform:translateY(-50%)}
+.brand-block{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 210px);text-align:center}
+.topbar-actions{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;z-index:2}
+.account-icon-button,.settings-icon-button{width:42px;height:42px;flex:0 0 42px;display:flex;align-items:center;justify-content:center;padding:0}
+.account-icon-button svg{display:block;width:21px;height:21px;fill:currentColor;stroke:none}
+.edit-modal-actions{display:flex;justify-content:flex-end;align-items:center;gap:9px;flex-wrap:nowrap}
+.edit-modal-actions .delete-icon-button{display:flex;align-items:center;justify-content:center;position:static;float:none;margin:0 !important;flex:0 0 42px;width:42px;height:42px;order:0}
+.edit-modal-actions [data-close="checkinModal"]{order:1;flex:0 0 auto}
+.edit-modal-actions #saveCheckinButton{order:2;flex:0 0 auto;white-space:nowrap}
+@media(max-width:620px){
+  .brand-block{max-width:calc(100% - 190px)}
+  .brand-name{font-size:20px;white-space:nowrap}
+  .topbar-actions{gap:5px}
+  .account-icon-button,.settings-icon-button{width:36px;height:36px;flex-basis:36px}
+  .edit-modal-actions{gap:7px}
+  .edit-modal-actions .delete-icon-button{width:38px;height:38px;flex-basis:38px}
+  .edit-modal-actions .secondary-button,.edit-modal-actions .primary-button{padding:10px 11px;font-size:12px}
+}
