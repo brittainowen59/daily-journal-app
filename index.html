@@ -97,7 +97,7 @@
       <div class="form-section"><label for="locationInput">Location <span class="optional">Optional</span></label><input id="locationInput" class="text-input" type="text" placeholder="Add a place" /></div>
       <div class="form-section"><label for="photoInput">Photos <span class="optional">Optional · multiple allowed</span></label><input id="photoInput" type="file" accept="image/*" multiple class="file-input" /><div id="photoPreview" class="photo-preview"></div></div>
       <div class="form-section"><label for="notesInput">Notes <span class="optional">Optional</span></label><textarea id="notesInput" class="text-input notes-input" rows="3" placeholder="Anything you want to remember about today..."></textarea></div>
-      <div class="modal-actions"><button class="secondary-button" data-close="checkinModal">Cancel</button><button class="primary-button" id="saveCheckinButton">Save check-in</button></div>
+      <div class="modal-actions edit-modal-actions"><button class="icon-button delete-icon-button" id="deleteEditingEntryButton" type="button" aria-label="Delete this entry" title="Delete entry" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></button><button class="secondary-button" data-close="checkinModal">Cancel</button><button class="primary-button" id="saveCheckinButton">Save check-in</button></div>
       <p class="save-status" id="saveStatus" aria-live="polite">Your check-in is saved on this device.</p>
     </section>
   </div>
@@ -105,7 +105,7 @@
     <section class="modal-card detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
       <div class="modal-header"><div><p class="eyebrow" id="detailDate"></p><h2 id="detailTitle">Your day</h2></div><button class="icon-button close-button" data-close="detailModal" aria-label="Close">×</button></div>
       <div class="detail-rating"><span class="rating-swatch" id="detailSwatch"></span><strong id="detailRating"></strong><span>out of 10</span></div><div id="detailTags" class="quick-tags detail-tags"></div><p id="detailLocation" class="detail-line"></p><div id="detailPhotos" class="detail-photos"></div><p id="detailNotes" class="detail-notes"></p>
-      <div class="modal-actions"><button class="secondary-button" data-close="detailModal">Close</button><button class="primary-button" id="editEntryButton">Edit entry</button></div>
+      <div class="modal-actions detail-modal-actions"><button class="icon-button delete-icon-button" id="deleteDetailEntryButton" type="button" aria-label="Delete this entry" title="Delete entry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3m-9 0 1 13h10l1-13M10 11v5m4-5v5"/></svg></button><button class="secondary-button" data-close="detailModal">Close</button><button class="primary-button" id="editEntryButton">Edit entry</button></div>
     </section>
   </div>
   <div class="modal-backdrop photo-viewer-backdrop" id="photoViewerModal" hidden>

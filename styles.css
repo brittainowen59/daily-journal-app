@@ -168,3 +168,13 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
 /* Account and cloud-sync controls */
 .topbar-actions{justify-self:end;display:flex;align-items:center;gap:8px}.account-button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:13px;padding:9px 12px;font-size:11px;font-weight:700}.account-card{width:min(480px,100%)}.account-status{font-size:12px;line-height:1.5;margin:-8px 0 18px}.account-actions{display:flex;gap:9px;flex-wrap:wrap}.account-email{font-size:13px;font-weight:700;margin:8px 0 14px}.account-card .small-note{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0}.account-card .full-button{width:100%;margin-top:10px}
 @media(max-width:620px){.topbar-actions{gap:6px}.account-button{padding:8px 9px;font-size:10px}}
+
+/* Final layout refinement: keep the existing header elements, but center the wordmark independently of the side controls. */
+.topbar{position:relative}
+.brand-block{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max-content;max-width:calc(100% - 190px);}
+/* Entry deletion controls */
+.modal-actions .delete-icon-button{justify-self:start;margin-right:auto;flex:0 0 42px;color:#c65362;border:1px solid #f0cbd0;background:#fff7f8;box-shadow:none;padding:10px}
+.delete-icon-button svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.modal-actions .delete-icon-button:hover{background:#ffeaed;border-color:#e7aab3}
+.modal-actions .delete-icon-button[hidden]{display:none}
+@media(max-width:620px){.brand-block{max-width:calc(100% - 165px)}.brand-name{font-size:22px}}
