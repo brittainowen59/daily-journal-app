@@ -25,9 +25,30 @@ function updateAccountUI(){
   $('accountEmailLabel').textContent=authSession?.user?.email||'';
 }
 async function refreshAuthSession(){
-  if(!supabaseClient){updateAccountUI();return;}
-  const {data,error}=await supabaseClient.auth.getSession();if(error)console.error(error);authSession=data?.session||null;updateAccountUI();
-  supabaseClient.auth.onAuthStateChange((_event,session)=>{authSession=session;cloudSyncReady=false;updateAccountUI();});
+  if(!supabaseClient){authSession=null;await loadEntries();updateAccountUI();return;}
+  const {data,error}=await supabaseClient.auth.getSession();if(error)console.error(error);
+  authSession=data?.session||null;
+  await activateCurrentAccount();
+  updateAccountUI();
+  supabaseClient.auth.onAuthStateChange((_event,session)=>{
+    authSession=session||null;cloudSyncReady=false;updateAccountUI();
+    // Defer IndexedDB work until Supabase finishes its auth callback.
+    setTimeout(async()=>{try{await activateCurrentAccount();renderAll();}catch(err){console.error('Account data switch failed:',err);setAccountMessage('Could not load this account’s local entries. Please refresh.');}},0);
+  });
+}
+async function activateCurrentAccount(){
+  if(!authSession){await loadEntries();return;}
+  const userId=authSession.user.id;
+  const claimedOwner=localStorage.getItem('dailyJournalLocalOwner');
+  // The first account signed in after this update claims the pre-existing, unassigned journal.
+  // The user must sign into their original account first during setup.
+  if(!claimedOwner){
+    const legacy=await requestStore('readonly',s=>s.getAll(),'entries');
+    for(const entry of legacy){await saveEntryForUser(entry,userId);}
+    for(const entry of legacy){await requestStore('readwrite',s=>s.delete(entry.date),'entries');}
+    localStorage.setItem('dailyJournalLocalOwner',userId);
+  }
+  await loadEntries();
 }
 function cloudRowFromEntry(e,userId){return {user_id:userId,entry_date:e.date,rating:e.rating,tags:Array.isArray(e.tags)?e.tags:[],location:e.location||null,notes:e.notes||null,updated_at:e.updatedAt||new Date().toISOString()};}
 function localEntryFromCloud(row,existing){return {date:row.entry_date,rating:row.rating,tags:Array.isArray(row.tags)?row.tags:[],location:row.location||'',notes:row.notes||'',photos:existing?.photos||[],updatedAt:row.updated_at||new Date().toISOString()};}
@@ -72,16 +93,18 @@ async function signInOrSignUp(mode){
     if(result.error)throw result.error;
     authSession=result.data.session||null;updateAccountUI();
     if(mode==='signup'&&!authSession)setAccountMessage('Check your email for a confirmation link, then return here to sign in.');
-    else setAccountMessage('Signed in. Choose “Sync entries now” to merge your entries.');
+    else {await activateCurrentAccount();renderAll();setAccountMessage('Signed in. Your entries are now separated for this account. Choose “Sync entries now” to sync.');}
   }catch(err){setAccountMessage(err.message||'Authentication failed.');}
 }
-async function signOut(){if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();if(error){setAccountMessage(error.message);return;}authSession=null;cloudSyncReady=false;updateAccountUI();setAccountMessage('Signed out. Your local entries remain on this device.');}
+async function signOut(){if(!supabaseClient)return;const {error}=await supabaseClient.auth.signOut();if(error){setAccountMessage(error.message);return;}authSession=null;cloudSyncReady=false;await loadEntries();renderAll();updateAccountUI();setAccountMessage('Signed out. This account’s entries are hidden until you sign back in.');}
 
 let settings={theme:'light',background:'white',weekStart:0,quickTags:[...DEFAULT_QUICK_TAGS],customTags:[]};
-function openDatabase(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'date'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
-function requestStore(mode,fn){return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,mode),r=fn(tx.objectStore(STORE));r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);tx.onabort=()=>reject(tx.error);});}
-async function loadEntries(){const rows=await requestStore('readonly',s=>s.getAll());entries={};rows.forEach(e=>entries[e.date]=e);}
-async function saveEntry(e){await requestStore('readwrite',s=>s.put(e));entries[e.date]=e;}
+function openDatabase(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB_NAME,2);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains(STORE))r.result.createObjectStore(STORE,{keyPath:'date'});if(!r.result.objectStoreNames.contains('accountEntries'))r.result.createObjectStore('accountEntries',{keyPath:'storageKey'});};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function requestStore(mode,fn,storeName){return new Promise((resolve,reject)=>{const tx=db.transaction(storeName|| (authSession?'accountEntries':STORE),mode),r=fn(tx.objectStore(storeName|| (authSession?'accountEntries':STORE)));r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);tx.onabort=()=>reject(tx.error);});}
+function userStorageKey(entry,userId){return `${userId}::${entry.date}`;}
+async function saveEntryForUser(e,userId){const copy={...e,storageKey:userStorageKey(e,userId)};await requestStore('readwrite',s=>s.put(copy),'accountEntries');}
+async function loadEntries(){const rows=authSession?await requestStore('readonly',s=>s.getAll(),'accountEntries'):await requestStore('readonly',s=>s.getAll(),STORE);entries={};rows.forEach(e=>entries[e.date]=e);}
+async function saveEntry(e){if(authSession){await saveEntryForUser(e,authSession.user.id);}else{await requestStore('readwrite',s=>s.put(e),STORE);}entries[e.date]=e;}
 function allTags(){return [...new Set([...BUILT_IN_TAGS,...(settings.customTags||[])])];}
 function loadSettings(){try{const old=JSON.parse(localStorage.getItem('dailyJournalSettings')||'{}');settings={...settings,...old};settings.customTags=Array.isArray(settings.customTags)?settings.customTags:[];settings.quickTags=Array.isArray(settings.quickTags)?settings.quickTags:[...DEFAULT_QUICK_TAGS];}catch{} applySettings();}
 function saveSettings(){localStorage.setItem('dailyJournalSettings',JSON.stringify(settings));applySettings();}
@@ -160,5 +183,5 @@ function initShareComposer(){document.querySelectorAll('[data-layout]').forEach(
 
 function renderAll(){fillCalendarFilter();renderCalendar();renderWeek();renderPixels();renderStatistics();const today=entries[dateKey(new Date())];$('checkinHeading').textContent=today?'Today is checked in':'How was today?';$('checkinSubheading').textContent=today?'You can edit today’s entry whenever you like.':'Take a second to capture how your day felt.';$('openCheckinButton').innerHTML=today?'Edit today’s check-in <span aria-hidden="true">✎</span>':'Check in today <span aria-hidden="true">＋</span>';}
 function initializeApp(){initShareComposer();$('accountButton').addEventListener('click',()=>{updateAccountUI();setAccountMessage('');openModal('accountModal');});$('signInButton').addEventListener('click',()=>signInOrSignUp('signin'));$('signUpButton').addEventListener('click',()=>signInOrSignUp('signup'));$('syncEntriesButton').addEventListener('click',syncEntries);$('signOutButton').addEventListener('click',signOut);$('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});document.querySelectorAll('.nav-button').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));$('settingsButton').addEventListener('click',()=>{renderQuickTagSettings();openModal('settingsModal');});$('openCheckinButton').addEventListener('click',()=>openCheckin());$('nextMonth').addEventListener('click',()=>{visibleMonth=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()+1,1);fillCalendarFilter();renderCalendar();});$('previousMonth').addEventListener('click',()=>{visibleMonth=new Date(visibleMonth.getFullYear(),visibleMonth.getMonth()-1,1);fillCalendarFilter();renderCalendar();});$('calendarTagFilter').addEventListener('change',renderCalendar);$('previousWeek').addEventListener('click',()=>{weekOffset--;renderWeek();});$('nextWeek').addEventListener('click',()=>{weekOffset++;renderWeek();});$('previousPixelsYear').addEventListener('click',()=>{pixelsYearValue--;renderPixels();});$('nextPixelsYear').addEventListener('click',()=>{pixelsYearValue++;renderPixels();});$('exportPixels').addEventListener('click',()=>{openModal('sharePixelsModal');renderSharePreview();});$('ratingSlider').addEventListener('input',e=>$('ratingValue').textContent=e.target.value);$('showAllTags').addEventListener('click',()=>{const panel=$('allTagsPanel');panel.hidden=!panel.hidden;if(!panel.hidden){renderAllTags();$('checkinTagSearch').focus();}});$('checkinTagSearch').addEventListener('input',renderAllTags);$('photoInput').addEventListener('change',renderPhotoPreviews);$('saveCheckinButton').addEventListener('click',saveCheckin);$('editEntryButton').addEventListener('click',()=>{closeModal('detailModal');openCheckin(detailDate);});$('themeSelect').addEventListener('change',e=>{settings.theme=e.target.value;saveSettings();});$('weekStartSelect').addEventListener('change',e=>{settings.weekStart=Number(e.target.value);saveSettings();});$('quickTagSearch').addEventListener('input',renderTagSearch);$('moreTagsButton').addEventListener('click',()=>{$('moreTagsButton').dataset.expanded=$('moreTagsButton').dataset.expanded==='true'?'false':'true';renderTagSearch();});$('addCustomTagButton').addEventListener('click',addCustomTag);$('customTagInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addCustomTag();}});$('resetQuickTags').addEventListener('click',()=>{settings.quickTags=[...DEFAULT_QUICK_TAGS];saveSettings();renderQuickTagSettings();});$('resetAppearance').addEventListener('click',()=>{settings={theme:'light',background:'white',weekStart:0,quickTags:[...DEFAULT_QUICK_TAGS],customTags:[]};saveSettings();renderQuickTagSettings();});$('distributionBarsButton').addEventListener('click',()=>{chartMode='bars';renderStatistics();});$('distributionPieButton').addEventListener('click',()=>{chartMode='pie';renderStatistics();});document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>closeModal(b.dataset.close)));document.querySelectorAll('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('click',e=>{if(e.target===backdrop)closeModal(backdrop.id);}));document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-backdrop:not([hidden])').forEach(m=>closeModal(m.id));});}
-async function init(){try{db=await openDatabase();await loadEntries();}catch(err){console.error(err);alert('This browser could not open local storage. Please try a current version of Chrome or Edge.');}setupBackgroundChoices();loadSettings();renderQuickTagSettings();renderAll();initSupabase();initializeApp();await refreshAuthSession();}
+async function init(){try{db=await openDatabase();}catch(err){console.error(err);alert('This browser could not open local storage. Please try a current version of Chrome or Edge.');}setupBackgroundChoices();loadSettings();initSupabase();initializeApp();await refreshAuthSession();renderQuickTagSettings();renderAll();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
