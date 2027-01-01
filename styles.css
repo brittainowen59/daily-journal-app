@@ -164,3 +164,7 @@ body[data-background="yellow"] .checkin-card{background:linear-gradient(110deg,v
 .photo-viewer-card>img{display:block;max-width:100%;max-height:calc(100dvh - 112px);width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 16px 50px rgba(0,0,0,.3)}
 .photo-viewer-close{position:absolute;right:0;top:0;background:rgba(255,255,255,.94);color:#263044;z-index:1}
 .photo-viewer-caption{margin:10px 0 0;color:#fff;font-size:12px;text-align:center}
+
+/* Account and cloud-sync controls */
+.topbar-actions{justify-self:end;display:flex;align-items:center;gap:8px}.account-button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:13px;padding:9px 12px;font-size:11px;font-weight:700}.account-card{width:min(480px,100%)}.account-status{font-size:12px;line-height:1.5;margin:-8px 0 18px}.account-actions{display:flex;gap:9px;flex-wrap:wrap}.account-email{font-size:13px;font-weight:700;margin:8px 0 14px}.account-card .small-note{font-size:11px;line-height:1.5;color:var(--muted);margin:12px 0}.account-card .full-button{width:100%;margin-top:10px}
+@media(max-width:620px){.topbar-actions{gap:6px}.account-button{padding:8px 9px;font-size:10px}}

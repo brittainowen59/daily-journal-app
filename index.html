@@ -10,6 +10,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -17,7 +19,7 @@
     <header class="topbar">
       <div class="brand-spacer"><img class="brand-symbol" src="dolve-daily-mark.png" alt="Dolve Daily symbol" /></div>
       <div class="brand-block"><div class="brand-name"><span class="brand-dolve">Dolve</span> <span class="brand-daily">Daily</span></div><div class="today-date" id="todayDate"></div></div>
-      <button class="icon-button" id="settingsButton" aria-label="Open settings" title="Settings">⚙</button>
+      <div class="topbar-actions"><button class="account-button" id="accountButton" type="button">Account</button><button class="icon-button" id="settingsButton" aria-label="Open settings" title="Settings">⚙</button></div>
     </header>
     <nav class="main-nav" aria-label="Main navigation">
       <button class="nav-button active" data-page="homePage">Home</button>
@@ -68,6 +70,24 @@
       </section>
     </main>
     <footer class="app-footer">Your days, your story.</footer>
+  </div>
+  <div class="modal-backdrop" id="accountModal" hidden>
+    <section class="modal-card account-card" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+      <div class="modal-header"><div><p class="eyebrow">Your entries across devices</p><h2 id="accountTitle">Dolve Daily account</h2></div><button class="icon-button close-button" data-close="accountModal" aria-label="Close">×</button></div>
+      <p class="muted account-status" id="accountStatus">Connect an account to sync your journal entries.</p>
+      <div id="accountSignedOut">
+        <div class="form-section"><label for="accountEmail">Email</label><input id="accountEmail" class="text-input" type="email" autocomplete="email" placeholder="you@example.com"></div>
+        <div class="form-section"><label for="accountPassword">Password</label><input id="accountPassword" class="text-input" type="password" autocomplete="current-password" placeholder="At least 6 characters"></div>
+        <div class="account-actions"><button class="primary-button" id="signInButton" type="button">Sign in</button><button class="secondary-button" id="signUpButton" type="button">Create account</button></div>
+      </div>
+      <div id="accountSignedIn" hidden>
+        <p class="account-email" id="accountEmailLabel"></p>
+        <p class="small-note">Ratings, notes, tags, locations, and dates sync to your account. Photos stay on this device and are never uploaded.</p>
+        <button class="primary-button full-button" id="syncEntriesButton" type="button">Sync entries now</button>
+        <button class="secondary-button full-button" id="signOutButton" type="button">Sign out</button>
+      </div>
+      <p class="save-status" id="accountMessage" aria-live="polite"></p>
+    </section>
   </div>
   <div class="modal-backdrop" id="checkinModal" hidden>
     <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
