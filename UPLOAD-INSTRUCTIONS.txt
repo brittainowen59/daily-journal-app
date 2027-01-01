@@ -1,0 +1,23 @@
+DOLVE DAILY UPDATE — HOW TO INSTALL
+
+This folder contains the complete root-level Dolve Daily website files. It is meant to update the EXISTING GitHub repository, not create a new repository.
+
+RECOMMENDED METHOD: GITHUB DESKTOP (Windows)
+1. Install GitHub Desktop if you do not already have it, then sign in to the GitHub account that owns the repository.
+2. In GitHub Desktop, choose File > Clone Repository.
+3. Select the GitHub tab and choose brittainowen59/daily-journal-app. If it is not listed, choose URL and enter:
+   https://github.com/brittainowen59/daily-journal-app
+4. Choose a local folder and click Clone.
+5. In GitHub Desktop choose Repository > Show in Explorer. This opens the local repository folder.
+6. Extract this ZIP. Open the extracted "dolve-daily-test-update" folder.
+7. Copy ALL files inside "dolve-daily-test-update" into the local repository's top-level folder (the same folder that contains its index.html). When Windows asks, choose to replace/overwrite files with the same names. Do not put the update folder itself inside the repository.
+8. Return to GitHub Desktop. Confirm that the changed files appear in the Changes list.
+9. In the Summary box, enter: Fix Year in Pixels export outlines and palettes
+10. Click Commit to main (or the branch shown), then click Push origin.
+11. Once GitHub Pages has deployed the commit, open the live site and test Export in both Classic and Calendar layouts. Please send me the live Pages link so I can help verify the deployed version.
+
+IMPORTANT
+- Do not create a new repository.
+- Do not delete your existing repository or its other project folders.
+- Only replace files at the repository root with the files from this bundle.
+- This update has passed JavaScript syntax and canvas-drawing logic tests, but it has NOT yet been visually verified in a real browser or on the live GitHub Pages site. Treat it as a test update until the live preview and downloaded PNG have been checked.
