@@ -39,15 +39,11 @@ async function refreshAuthSession(){
 async function activateCurrentAccount(){
   if(!authSession){await loadEntries();return;}
   const userId=authSession.user.id;
-  const claimedOwner=localStorage.getItem('dailyJournalLocalOwner');
-  // The first account signed in after this update claims the pre-existing, unassigned journal.
-  // The user must sign into their original account first during setup.
-  if(!claimedOwner){
-    const legacy=await requestStore('readonly',s=>s.getAll(),'entries');
-    for(const entry of legacy){await saveEntryForUser(entry,userId);}
-    for(const entry of legacy){await requestStore('readwrite',s=>s.delete(entry.date),'entries');}
-    localStorage.setItem('dailyJournalLocalOwner',userId);
-  }
+  // Any entries created while signed out are guest entries. Transfer them only
+  // to the account that is signing in now, then remove them from the guest store.
+  const guestEntries=await requestStore('readonly',s=>s.getAll(),'entries');
+  for(const entry of guestEntries){await saveEntryForUser(entry,userId);}
+  for(const entry of guestEntries){await requestStore('readwrite',s=>s.delete(entry.date),'entries');}
   await loadEntries();
 }
 function cloudRowFromEntry(e,userId){return {user_id:userId,entry_date:e.date,rating:e.rating,tags:Array.isArray(e.tags)?e.tags:[],location:e.location||null,notes:e.notes||null,updated_at:e.updatedAt||new Date().toISOString()};}
@@ -103,7 +99,7 @@ function openDatabase(){return new Promise((resolve,reject)=>{const r=indexedDB.
 function requestStore(mode,fn,storeName){return new Promise((resolve,reject)=>{const tx=db.transaction(storeName|| (authSession?'accountEntries':STORE),mode),r=fn(tx.objectStore(storeName|| (authSession?'accountEntries':STORE)));r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);tx.onabort=()=>reject(tx.error);});}
 function userStorageKey(entry,userId){return `${userId}::${entry.date}`;}
 async function saveEntryForUser(e,userId){const copy={...e,storageKey:userStorageKey(e,userId)};await requestStore('readwrite',s=>s.put(copy),'accountEntries');}
-async function loadEntries(){const rows=authSession?await requestStore('readonly',s=>s.getAll(),'accountEntries'):await requestStore('readonly',s=>s.getAll(),STORE);entries={};rows.forEach(e=>entries[e.date]=e);}
+async function loadEntries(){const rows=authSession?await requestStore('readonly',s=>s.getAll(),'accountEntries'):await requestStore('readonly',s=>s.getAll(),STORE);const userPrefix=authSession?`${authSession.user.id}::`:null;entries={};rows.filter(e=>!userPrefix||String(e.storageKey||'').startsWith(userPrefix)).forEach(e=>entries[e.date]=e);}
 async function saveEntry(e){if(authSession){await saveEntryForUser(e,authSession.user.id);}else{await requestStore('readwrite',s=>s.put(e),STORE);}entries[e.date]=e;}
 function allTags(){return [...new Set([...BUILT_IN_TAGS,...(settings.customTags||[])])];}
 function loadSettings(){try{const old=JSON.parse(localStorage.getItem('dailyJournalSettings')||'{}');settings={...settings,...old};settings.customTags=Array.isArray(settings.customTags)?settings.customTags:[];settings.quickTags=Array.isArray(settings.quickTags)?settings.quickTags:[...DEFAULT_QUICK_TAGS];}catch{} applySettings();}
